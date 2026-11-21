@@ -91,6 +91,11 @@ export const UpdateChallengeRoute = defineRoute({
         sortWeight: example(z.optional(z.int32()), 0).check(
           z.describe('Manual ordering weight.')
         ),
+        managedBy: example(z.optional(z.string()), 'rcds').check(
+          z.describe(
+            'Name of the tool managing this challenge. Deployment tools use it to find and prune their own challenges.'
+          )
+        ),
       })
       .check(z.describe('Challenge fields to update.')),
   }),

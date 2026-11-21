@@ -26,6 +26,9 @@ export const AdminChallengeSchema = z.object({
   sortWeight: omitWhenNull(z.number()).check(
     z.describe('Manual ordering weight, or `null` when unset.')
   ),
+  managedBy: omitWhenNull(z.string()).check(
+    z.describe('Name of the tool managing this challenge, omitted when unset.')
+  ),
 })
 
 export const GoodAdminChallenge = response('goodAdminChallenge', {

@@ -3,6 +3,7 @@ import { challenges, createDatabase } from '@rctf/db'
 import {
   BadBody,
   GoodAdminChallenge,
+  GoodAdminChallenges,
   GoodAdminChallengeV2,
   GoodChallengeUpdate,
   GoodChallengeUpdateV2,
@@ -462,5 +463,55 @@ describe('admin regex flag entries', () => {
     expect(replacedBody.data.flags).toEqual([
       { provider: 'flags/static', config: { flag: 'flag{new}' } },
     ])
+  })
+})
+
+describe('admin v1 managedBy', () => {
+  test('managedBy round-trips through v1 update, get, and list', async () => {
+    const id = trackChallenge(crypto.randomUUID())
+
+    const putBody = await expectResponse(
+      await adminRequest(`/api/v1/admin/challs/${id}`, {
+        method: 'PUT',
+        body: { data: { ...baseData, flag: 'flag{rcds}', managedBy: 'rcds' } },
+      }),
+      GoodChallengeUpdate
+    )
+    expect(putBody.data.managedBy).toBe('rcds')
+
+    const getBody = await expectResponse(
+      await adminRequest(`/api/v1/admin/challs/${id}`),
+      GoodAdminChallenge
+    )
+    expect(getBody.data.managedBy).toBe('rcds')
+
+    const listBody = await expectResponse(
+      await adminRequest('/api/v1/admin/challs'),
+      GoodAdminChallenges
+    )
+    expect(listBody.data.find(c => c.id === id)?.managedBy).toBe('rcds')
+
+    // A later update without managedBy keeps the existing owner.
+    const keptBody = await expectResponse(
+      await adminRequest(`/api/v1/admin/challs/${id}`, {
+        method: 'PUT',
+        body: { data: { name: 'renamed' } },
+      }),
+      GoodChallengeUpdate
+    )
+    expect(keptBody.data.managedBy).toBe('rcds')
+  })
+
+  test('managedBy is omitted when unset', async () => {
+    const id = trackChallenge(crypto.randomUUID())
+
+    const body = await expectResponse(
+      await adminRequest(`/api/v1/admin/challs/${id}`, {
+        method: 'PUT',
+        body: { data: { ...baseData, flag: 'flag{manual}' } },
+      }),
+      GoodChallengeUpdate
+    )
+    expect(body.data).not.toHaveProperty('managedBy')
   })
 })

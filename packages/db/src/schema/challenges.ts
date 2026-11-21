@@ -78,6 +78,7 @@ export interface ChallengeData {
   tiebreakEligible: boolean
   sortWeight?: number
   tags?: string[]
+  managedBy?: string
   instancerConfig?: InstancerConfig
   adminBotConfig?: AdminBotConfig
   hidden?: boolean
