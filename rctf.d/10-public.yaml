@@ -9,19 +9,10 @@ flagFormatPlaceholder: 'lactf{...}'
 homeContent: |
   <!--[lactf div class="lactf-hero"]-->
 
-  ![LACTF Banner](https://static.lac.tf/images/LongLogoWavingTransparentBig.gif)
+  ![LACTF Banner](https://static.lac.tf/images/BadassDuck2027.svg)
 
   <timer></timer>
   
-  <!--[lactf div class="lactf-sponsors card"]-->
-
-  ## Sponsors
-  LA CTF would not be possible without all of these amazing sponsors!
-
-  <sponsors></sponsors>
-
-  <!--[lactf /div]-->
-
   <!--[lactf div class="lactf-rules card"]-->
 
   ## Eligibility
@@ -128,6 +119,9 @@ divisionACLs:
 
 faviconUrl: https://static.lac.tf/favicon.ico
 logoUrl: https://static.lac.tf/lactf-logo-square.png
+logoLightUrl: https://static.lac.tf/images/LongLogoWavingTransparentBig.gif
+logoDarkUrl: https://static.lac.tf/images/LongLogoWavingTransparentBig.gif
+
 recaptcha:
   protectedActions:
     - register

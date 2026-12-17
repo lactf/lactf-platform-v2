@@ -7,12 +7,15 @@
 </script>
 
 <home-page>
-  <Card>
+  <home-content>
     <Markdown content={data.clientConfig.homeContent} />
-  </Card>
+  </home-content>
 
   {#if data.clientConfig.sponsors.length > 0}
-    <Card title="Sponsors">
+    <Card
+      title="Sponsors"
+      description="LA CTF would not be possible without all of these amazing sponsors!"
+    >
       <sponsor-grid>
         {#each data.clientConfig.sponsors as sponsor (sponsor.name)}
           {@const lightIcon = sponsor.iconLight || sponsor.icon}
