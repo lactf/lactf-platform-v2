@@ -1,12 +1,14 @@
 <script lang="ts">
   import Markdown from '$lib/components/markdown.svelte'
   import Card from '$lib/ui/card.svelte'
+  import Zigzags from '$lib/components/zigzags.svelte'
   import type { PageProps } from './$types'
 
   const { data }: PageProps = $props()
 </script>
 
 <home-page>
+  <Zigzags />
   <home-content>
     <Markdown content={data.clientConfig.homeContent} />
   </home-content>
