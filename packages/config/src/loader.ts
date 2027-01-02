@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import type { PartialDeep } from 'type-fest'
 import yaml from 'yaml'
@@ -53,14 +53,23 @@ const findConfigDir = (start: string = DEFAULT_SEARCH_ROOT): string => {
   throw new Error('Could not infer a config directory')
 }
 
+const listConfigFiles = (directory: string): string[] =>
+  readdirSync(directory)
+    .filter(name => !name.startsWith('.'))
+    .map(name => path.join(directory, name))
+    .flatMap(entry =>
+      statSync(entry).isDirectory() ? listConfigFiles(entry) : [entry]
+    )
+
 export const loadFileConfigs = (configPath?: string): ConfigLayer[] => {
   const basePath = configPath ?? process.env.RCTF_CONF_PATH ?? findConfigDir()
   const absolute = path.resolve(basePath)
 
-  return readdirSync(absolute, { withFileTypes: true })
-    .filter(entry => entry.isFile())
-    .map(entry => path.join(absolute, entry.name))
-    .sort((a, b) => a.localeCompare(b))
+  return listConfigFiles(absolute)
+    .sort(
+      (a, b) =>
+        path.basename(a).localeCompare(path.basename(b)) || a.localeCompare(b)
+    )
     .map(loadFile)
     .filter((config): config is ConfigLayer => config !== undefined)
 }

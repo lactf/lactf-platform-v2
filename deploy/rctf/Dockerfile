@@ -91,6 +91,8 @@ RUN printf '#!/bin/sh\ncd /app\nexec bun /app/apps/cli/dist/index.js "$@"\n' > /
 
 COPY --from=build-web /app/apps/web/build ./static
 
+COPY rctf.d/10-public.yaml ./rctf.d/
+
 ENV NODE_ENV=production
 ENV WORKER_EXTENSION=.js
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint"]

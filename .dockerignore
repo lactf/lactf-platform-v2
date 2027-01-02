@@ -14,6 +14,7 @@ data/
 .data/
 uploads/
 rctf.d/
+!rctf.d/10-public.yaml
 deploy/
 !deploy/rctf/
 !deploy/docs/

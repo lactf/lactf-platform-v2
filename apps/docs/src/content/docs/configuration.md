@@ -19,6 +19,8 @@ rCTF loads `.yaml`, `.yml`, and `.json` files **alphabetically**, merging each f
   - 03-overrides.yaml Environment-specific overrides
 :::
 
+Subdirectories are searched too, except hidden ones. Files are ordered by filename alone, regardless of their directory, so `private/01-secrets.yaml` loads before `10-public.yaml`.
+
 Environment variables are applied last, overriding any file-based values.
 
 ## Environment variables
