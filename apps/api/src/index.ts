@@ -155,7 +155,7 @@ const main = async () => {
       ? createApp()
       : await setupFullApiApp()
 
-  const port = Number(process.env.PORT ?? 3000)
+  const port = Number(process.env.API_PORT ?? 3000)
   logger.info(`Listening on :${port}`)
 
   const server = Bun.serve({

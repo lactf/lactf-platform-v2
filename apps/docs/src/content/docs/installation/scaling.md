@@ -24,7 +24,7 @@ The `<red>instanceType</red>` config option (environment variable `<yellow>RCTF_
 | `<green>frontend</green>`      | Yes         | No                        |
 | `<green>leaderboard</green>`   | Health only | Yes                       |
 
-Every instance type listens on `<yellow>PORT</yellow>`, which defaults to `3000{:ts}`. A `<green>leaderboard</green>` instance only serves `/api/healthz` and `/api/readyz`, allowing a deployment system to check its health even though it does not serve normal API routes.
+Every instance type listens on `<yellow>API_PORT</yellow>`, which defaults to `3000{:ts}`. A `<green>leaderboard</green>` instance only serves `/api/healthz` and `/api/readyz`, allowing a deployment system to check its health even though it does not serve normal API routes.
 
 ```yaml title="rctf.d/02-scaling.yaml"
 instanceType: frontend # or 'leaderboard' or 'all'
